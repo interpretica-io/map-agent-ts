@@ -1,0 +1,86 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>Client Steering Requests</description>
+    <!-- @page mapa-steer Client Steering Requests
+          @objective The STA lists of a Client Steering Request against the arrays of the agent.
+          @par Requirements: REQ-STEER-1, REQ-STEER-2, REQ-STEER-3, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="steer_unknown_bss">
+            <script name="steer_request">
+                <objective>Send a Client Steering Request for a source BSS the agent does not have, with no STA. @par Requirements: REQ-STEER-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="shape">
+                <value>unknown_bss</value>
+            </arg>
+            <arg name="n_sta">
+                <value>0</value>
+            </arg>
+        </run>
+        <run name="steer_mandate">
+            <script name="steer_request">
+                <objective>Send a steering mandate for the BSS of the agent with 32 or 200 STAs it does not have. @par Requirements: REQ-STEER-2, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="shape">
+                <value>mandate</value>
+            </arg>
+            <arg name="n_sta">
+                <value>32</value>
+                <value>200</value>
+            </arg>
+        </run>
+        <run name="steer_mandate_stock">
+            <script name="steer_request">
+                <objective>Send the steering mandate to the build without sanitizers. @par Requirements: REQ-STEER-2, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>plain</value>
+            </arg>
+            <arg name="shape">
+                <value>mandate</value>
+            </arg>
+            <arg name="n_sta">
+                <value>32</value>
+                <value>200</value>
+            </arg>
+        </run>
+        <run name="steer_opportunity">
+            <script name="steer_request">
+                <objective>Send a steering opportunity for the BSS of the agent with 32 or 200 of its associated STAs. @par Requirements: REQ-STEER-3, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="shape">
+                <value>opportunity</value>
+            </arg>
+            <arg name="n_sta">
+                <value>32</value>
+                <value>200</value>
+            </arg>
+        </run>
+    </session>
+</package>

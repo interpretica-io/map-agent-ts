@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>Proxied DPP</description>
+    <!-- @page mapa-dpp Proxied DPP
+          @objective The comeback fragments of a proxied DPP GAS frame.
+          @par Requirements: REQ-DPP-1, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="gas_comeback">
+            <script name="gas_comeback">
+                <objective>Send a GAS Initial Response of 1018 or 1019 bytes for an announced enrollee. @par Requirements: REQ-DPP-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="frame_len">
+                <value>1018</value>
+                <value>1019</value>
+            </arg>
+        </run>
+    </session>
+</package>

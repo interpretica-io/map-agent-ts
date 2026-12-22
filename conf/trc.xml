@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trc_db>
+  <test name="map-agent-ts" type="package">
+    <objective>IOPSYS map-agent and ieee1905: 1905 frames of a LAN neighbour</objective>
+    <notes />
+    <iter result="PASSED">
+      <notes />
+      <test name="prologue" type="script">
+        <objective>Check the agent topology and Docker, make the DUT network</objective>
+        <notes />
+        <iter result="PASSED"><notes /></iter>
+      </test>
+      <test name="epilogue" type="script">
+        <objective>Remove the DUT network</objective>
+        <notes />
+        <iter result="PASSED"><notes /></iter>
+      </test>
+      <test name="host-baseline" type="package">
+        <objective>host-baseline</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="accounts" type="script">
+            <objective>Audit /etc/passwd and /etc/shadow with tapi_fs_accounts_audit()</objective>
+            <notes />
+            <iter result="PASSED"><notes /></iter>
+          </test>
+          <test name="account_integrity" type="script">
+            <objective>Cross-check the accounts and the owners of the files under the roots</objective>
+            <notes />
+            <iter result="FAILED"><arg name="roots_param">/etc,/usr/bin,/usr/sbin</arg><notes /><results><result value="FAILED"><verdict>fs.owner: /usr/bin</verdict></result></results></iter>
+          </test>
+          <test name="fs_perm" type="script">
+            <objective>Check the permissions of a tree with tapi_fs_perm_check()</objective>
+            <notes />
+            <iter result="FAILED"><arg name="roots_param">/etc,/usr/bin,/usr/sbin</arg><notes /><results><result value="FAILED"><verdict>fs.owner: /usr/bin; fs.setgid: /usr/sbin; fs.setuid: /usr/bin; fs.setuid: /usr/sbin</verdict></result></results></iter>
+          </test>
+          <test name="proc_owners" type="script">
+            <objective>Read the UIDs of every process with the mapa_proc_owners RPC</objective>
+            <notes />
+            <iter result="PASSED"><arg name="allow">sudo,su,pkexec,unix_chkpwd,polkit-agent-he,fusermount3,newgrp</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="deployment" type="package">
+        <objective>deployment</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="install_manifest" type="script">
+            <objective>Check every manifest entry of the image of the build with tapi_fs, and a control entry that must be missing</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">plain</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">plain</arg><notes /></iter>
+          </test>
+          <test name="dut_up" type="script">
+            <objective>Start ubusd, the Wi-Fi stand-in, ieee1905d and mapagent in a fresh container and check that the agent subscribes</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">plain</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">plain</arg><notes /></iter>
+          </test>
+          <test name="smoke" type="script">
+            <objective>Answer the Search of the agent as a controller, take its M1 and build an M2 for it</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">plain</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">plain</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="steer" type="package">
+        <objective>steer</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="steer_unknown_bss" type="script">
+            <objective>Send a Client Steering Request for a source BSS the agent does not have, with no STA</objective>
+            <notes />
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="shape">unknown_bss</arg><arg name="n_sta">0</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer SEGV in agent_process_steer_request_tlv</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="shape">unknown_bss</arg><arg name="n_sta">0</arg><notes /></iter>
+          </test>
+          <test name="steer_mandate" type="script">
+            <objective>Send a steering mandate for the BSS of the agent with 32 or 200 STAs it does not have</objective>
+            <notes />
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="shape">mandate</arg><arg name="n_sta">32</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer SEGV in agent_set_sta_resp</verdict></result></results></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="shape">mandate</arg><arg name="n_sta">200</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer SEGV in agent_set_sta_resp</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="shape">mandate</arg><arg name="n_sta">32</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="shape">mandate</arg><arg name="n_sta">200</arg><notes /></iter>
+          </test>
+          <test name="steer_mandate_stock" type="script">
+            <objective>Send the steering mandate to the build without sanitizers</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">plain</arg><arg name="shape">mandate</arg><arg name="n_sta">32</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">plain</arg><arg name="shape">mandate</arg><arg name="n_sta">200</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: glibc stack smashing detected</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">plain</arg><arg name="shape">mandate</arg><arg name="n_sta">32</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">plain</arg><arg name="shape">mandate</arg><arg name="n_sta">200</arg><notes /></iter>
+          </test>
+          <test name="steer_opportunity" type="script">
+            <objective>Send a steering opportunity for the BSS of the agent with 32 or 200 of its associated STAs</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="shape">opportunity</arg><arg name="n_sta">32</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="shape">opportunity</arg><arg name="n_sta">200</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer SEGV in agent_set_sta_resp</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="shape">opportunity</arg><arg name="n_sta">32</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="shape">opportunity</arg><arg name="n_sta">200</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="request" type="package">
+        <objective>request</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="chan_sel" type="script">
+            <objective>Send a Channel Selection Request with 20 or 21 Channel Preference TLVs</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n_tlv">20</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n_tlv">21</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer stack-buffer-overflow WRITE in agent_process_channel_pref_tlv</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n_tlv">20</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n_tlv">21</arg><notes /></iter>
+          </test>
+          <test name="topology_ssid" type="script">
+            <objective>Send a Topology Response whose BSS has an SSID of 32 or 255 bytes</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="ssid_len">32</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="ssid_len">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer stack-buffer-overflow WRITE in handle_topology_response</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="ssid_len">32</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="ssid_len">255</arg><notes /></iter>
+          </test>
+          <test name="beacon_elements" type="script">
+            <objective>Send a Beacon Metrics Query with 128 or 255 element IDs</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n_elem">128</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n_elem">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow WRITE in agent_add_sta_bcn_req</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n_elem">128</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n_elem">255</arg><notes /></iter>
+          </test>
+          <test name="count_walk" type="script">
+            <objective>Send a request whose TLV declares 0 or 255 entries and holds none</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">unassoc</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">unassoc</arg><arg name="count">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in handle_unassoc_sta_link_metrics_query</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">cac</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">cac</arg><arg name="count">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in agent_get_radio</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">chan_pref</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">chan_pref</arg><arg name="count">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in agent_process_channel_pref_tlv</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">bcn_report</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">bcn_report</arg><arg name="count">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in agent_process_beacon_metrics_query_tlv</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">steer_target</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">steer_target</arg><arg name="count">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in agent_process_steer_request_tlv</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">bsta_mld</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">bsta_mld</arg><arg name="count">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in mlo_process_bsta_mld_config</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">unassoc</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">unassoc</arg><arg name="count">255</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">cac</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">cac</arg><arg name="count">255</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">chan_pref</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">chan_pref</arg><arg name="count">255</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">bcn_report</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">bcn_report</arg><arg name="count">255</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">steer_target</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">steer_target</arg><arg name="count">255</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">bsta_mld</arg><arg name="count">0</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">bsta_mld</arg><arg name="count">255</arg><notes /></iter>
+          </test>
+          <test name="count_walk_ap_mld" type="script">
+            <objective>Send an AP MLD Configuration Request as the controller whose TLV declares 1 or 255 MLDs</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">ap_mld</arg><arg name="count">1</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="walk">ap_mld</arg><arg name="count">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in mlo_process_ap_mld_config</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">ap_mld</arg><arg name="count">1</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="walk">ap_mld</arg><arg name="count">255</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="assoc" type="package">
+        <objective>assoc</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="assoc_file" type="script">
+            <objective>Block 32 STAs once or twice, then restart the agent</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n_req">1</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n_req">2</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer stack-buffer-overflow WRITE in assoc_ctrl_read_restrictions</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n_req">1</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n_req">2</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="dpp" type="package">
+        <objective>dpp</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="gas_comeback" type="script">
+            <objective>Send a GAS Initial Response of 1018 or 1019 bytes for an announced enrollee</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="frame_len">1018</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="frame_len">1019</arg><notes /><results><result value="FAILED"><verdict>the agent stops serving: no answer to a ubus status call</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="frame_len">1018</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="frame_len">1019</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="wsc" type="package">
+        <objective>wsc</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="m2_padding" type="script">
+            <objective>Answer the M1 of the agent with an M2 whose padding byte is 16 or 255</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="pad">16</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="pad">255</arg><notes /><results><result value="FAILED"><verdict>mapagent ended: AddressSanitizer heap-buffer-overflow READ in wsc_process_m2</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="pad">16</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="pad">255</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="qos" type="package">
+        <objective>qos</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="rule_limit" type="script">
+            <objective>Send 255 or 300 Service Prioritization Requests, each with a new rule</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n">255</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="n">300</arg><notes /><results><result value="FAILED"><verdict>the agent adds more QoS rules than it reports it supports</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n">255</arg><notes /></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="n">300</arg><notes /></iter>
+          </test>
+        </iter>
+      </test>
+      <test name="topology" type="package">
+        <objective>topology</objective>
+        <notes />
+        <iter result="PASSED">
+          <notes />
+          <test name="client_event" type="script">
+            <objective>Send a Client Association Event of a neighbour for an unknown or an associated STA</objective>
+            <notes />
+            <iter result="PASSED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="sta">unknown</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">vuln</arg><arg name="san">asan</arg><arg name="sta">assoc</arg><notes /><results><result value="FAILED"><verdict>the agent disconnects a STA on a Client Association Event of a neighbour</verdict></result></results></iter>
+            <iter result="PASSED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="sta">unknown</arg><notes /></iter>
+            <iter result="FAILED"><arg name="build">fixed</arg><arg name="san">asan</arg><arg name="sta">assoc</arg><notes /><results><result value="FAILED"><verdict>the agent disconnects a STA on a Client Association Event of a neighbour</verdict></result></results></iter>
+          </test>
+        </iter>
+      </test>
+    </iter>
+  </test>
+</trc_db>

@@ -1,0 +1,2 @@
+{"ifname":"test5","enabled":true,"status":"running","ssid":"Lab5","bssid":"aa:bb:cc:dd:ee:ff","channel":36,"standard":"802.11a/n/ac",
+ "bandwidth":80,"num_stations":2,"max_stations":32,"band":"5GHz","capabilities":{"bitmap":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}}

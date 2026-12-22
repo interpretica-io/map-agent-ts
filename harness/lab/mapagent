@@ -1,0 +1,20 @@
+config agent 'agent'
+	option enabled '1'
+	option profile '3'
+	option al_bridge 'eth0'
+
+config controller_select
+	option local '0'
+	option id 'auto'
+	option autostart '0'
+
+
+
+config radio
+	option device 'test5'
+	option band '5'
+
+config ap
+	option ifname 'test5'
+	option band '5'
+	option device 'test5'

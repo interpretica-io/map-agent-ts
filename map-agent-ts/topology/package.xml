@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>Topology Notifications</description>
+    <!-- @page mapa-topology Topology Notifications
+          @objective The Client Association Events of a neighbour.
+          @par Requirements: REQ-NOTIF-1, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="client_event">
+            <script name="client_event">
+                <objective>Send a Client Association Event of a neighbour for an unknown or an associated STA. @par Requirements: REQ-NOTIF-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="sta">
+                <value>unknown</value>
+                <value>assoc</value>
+            </arg>
+        </run>
+    </session>
+</package>

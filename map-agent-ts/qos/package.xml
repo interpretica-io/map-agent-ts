@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>Service Prioritization</description>
+    <!-- @page mapa-qos Service Prioritization
+          @objective The count of prioritization rules that the agent keeps.
+          @par Requirements: REQ-QOS-1, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="rule_limit">
+            <script name="rule_limit">
+                <objective>Send 255 or 300 Service Prioritization Requests, each with a new rule. @par Requirements: REQ-QOS-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="n">
+                <value>255</value>
+                <value>300</value>
+            </arg>
+        </run>
+    </session>
+</package>

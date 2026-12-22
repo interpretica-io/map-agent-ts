@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>Restricted STAs</description>
+    <!-- @page mapa-assoc Restricted STAs
+          @objective The file of restricted STAs that the agent reads back at start.
+          @par Requirements: REQ-ASSOC-1, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="assoc_file">
+            <script name="assoc_file">
+                <objective>Block 32 STAs once or twice, then restart the agent. @par Requirements: REQ-ASSOC-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="n_req">
+                <value>1</value>
+                <value>2</value>
+            </arg>
+        </run>
+    </session>
+</package>

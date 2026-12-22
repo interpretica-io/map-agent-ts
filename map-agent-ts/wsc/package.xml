@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>WSC M2</description>
+    <!-- @page mapa-wsc WSC M2
+          @objective The padding of the Encrypted Settings of an M2 from the controller.
+          @par Requirements: REQ-M2-1, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="m2_padding">
+            <script name="m2_padding">
+                <objective>Answer the M1 of the agent with an M2 whose padding byte is 16 or 255. @par Requirements: REQ-M2-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="pad">
+                <value>16</value>
+                <value>255</value>
+            </arg>
+        </run>
+    </session>
+</package>

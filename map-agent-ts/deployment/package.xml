@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>The DUT as the init scripts start it</description>
+    <!-- @page mapa-deployment The DUT as the init scripts start it
+          @objective The images of the builds, the DUT container with
+          ubusd, the Wi-Fi stand-in, ieee1905d and mapagent started in the order of the
+          IOPSYS init scripts, and a controller that the agent finds as the typical
+          use.
+          @par Requirements: REQ-DEP-1, REQ-DEP-2, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="install_manifest">
+            <script name="install_manifest">
+                <objective>Check every manifest entry of the image of the build with tapi_fs, and a control entry that must be missing. @par Requirements: REQ-DEP-2 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+                <value>plain</value>
+            </arg>
+        </run>
+        <run name="dut_up">
+            <script name="dut_up">
+                <objective>Start ubusd, the Wi-Fi stand-in, ieee1905d and mapagent in a fresh container and check that the agent subscribes. @par Requirements: REQ-DEP-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+                <value>plain</value>
+            </arg>
+        </run>
+        <run name="smoke">
+            <script name="smoke">
+                <objective>Answer the Search of the agent as a controller, take its M1 and build an M2 for it. @par Requirements: REQ-DEP-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+                <value>plain</value>
+            </arg>
+        </run>
+    </session>
+</package>

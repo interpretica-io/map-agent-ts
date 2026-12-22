@@ -1,0 +1,102 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>Requests of a neighbour</description>
+    <!-- @page mapa-request Requests of a neighbour
+          @objective Counts and lengths in the requests that the agent handles from any 1905 neighbour, and from its controller.
+          @par Requirements: REQ-CHSEL-1, REQ-SSID-1, REQ-BCN-1, REQ-WALK-1, REQ-AV-1
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <run name="chan_sel">
+            <script name="chan_sel">
+                <objective>Send a Channel Selection Request with 20 or 21 Channel Preference TLVs. @par Requirements: REQ-CHSEL-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="n_tlv">
+                <value>20</value>
+                <value>21</value>
+            </arg>
+        </run>
+        <run name="topology_ssid">
+            <script name="topology_ssid">
+                <objective>Send a Topology Response whose BSS has an SSID of 32 or 255 bytes. @par Requirements: REQ-SSID-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="ssid_len">
+                <value>32</value>
+                <value>255</value>
+            </arg>
+        </run>
+        <run name="beacon_elements">
+            <script name="beacon_elements">
+                <objective>Send a Beacon Metrics Query with 128 or 255 element IDs. @par Requirements: REQ-BCN-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="n_elem">
+                <value>128</value>
+                <value>255</value>
+            </arg>
+        </run>
+        <run name="count_walk">
+            <script name="count_walk">
+                <objective>Send a request whose TLV declares 0 or 255 entries and holds none. @par Requirements: REQ-WALK-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="walk">
+                <value>unassoc</value>
+                <value>cac</value>
+                <value>chan_pref</value>
+                <value>bcn_report</value>
+                <value>steer_target</value>
+                <value>bsta_mld</value>
+            </arg>
+            <arg name="count">
+                <value>0</value>
+                <value>255</value>
+            </arg>
+        </run>
+        <run name="count_walk_ap_mld">
+            <script name="count_walk">
+                <objective>Send an AP MLD Configuration Request as the controller whose TLV declares 1 or 255 MLDs. @par Requirements: REQ-WALK-1, REQ-AV-1 @md</objective>
+            </script>
+            <arg name="build">
+                <value>vuln</value>
+                <value>fixed</value>
+            </arg>
+            <arg name="san">
+                <value>asan</value>
+            </arg>
+            <arg name="walk">
+                <value>ap_mld</value>
+            </arg>
+            <arg name="count">
+                <value>1</value>
+                <value>255</value>
+            </arg>
+        </run>
+    </session>
+</package>

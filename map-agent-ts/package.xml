@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<package version="1.0">
+    <description>IOPSYS map-agent and ieee1905: 1905 frames of a LAN neighbour</description>
+    <!-- @page map-agent-ts map-agent Test Suite
+          @objective Robustness and security suite for the EasyMesh agent
+          of IOPSYS (map-agent) with ieee1905d in front of it, as an IOPSYS
+          extender runs them, and a stand-in of wifimngr for its Wi-Fi
+          state. The DUT runs in a container; the attacker sends 1905
+          frames from another host position on the same LAN bridge, as a
+          neighbour or as the controller it makes itself. The upstream
+          builds are the known-bad control, the fixed builds run next to
+          them.
+          @par Test Groups:
+          - @ref mapa-host-baseline - posture of the agent host
+          - @ref mapa-deployment - the DUT as the init scripts start it
+          - @ref mapa-steer - Client Steering Requests
+          - @ref mapa-request - counts and lengths in requests
+          - @ref mapa-assoc - restricted STAs across a restart
+          - @ref mapa-dpp - proxied DPP GAS fragments
+          - @ref mapa-wsc - the padding of an M2
+          - @ref mapa-qos - Service Prioritization rules
+          - @ref mapa-topology - Client Association Events
+    -->
+    <author mailto="maxim.menshikov@interpretica.io" />
+    <session track_conf="silent">
+        <prologue>
+            <script name="prologue">
+                <objective>Check the agent topology and Docker, make the DUT network. @md</objective>
+            </script>
+        </prologue>
+        <epilogue>
+            <script name="epilogue">
+                <objective>Remove the DUT network. @md</objective>
+            </script>
+        </epilogue>
+        <run>
+            <package name="host-baseline" />
+        </run>
+        <run>
+            <package name="deployment" />
+        </run>
+        <run>
+            <package name="steer" />
+        </run>
+        <run>
+            <package name="request" />
+        </run>
+        <run>
+            <package name="assoc" />
+        </run>
+        <run>
+            <package name="dpp" />
+        </run>
+        <run>
+            <package name="wsc" />
+        </run>
+        <run>
+            <package name="qos" />
+        </run>
+        <run>
+            <package name="topology" />
+        </run>
+    </session>
+</package>

@@ -1,0 +1,3 @@
+{"radio":"test5","phyname":"test5","macaddr":"02:00:00:00:05:00","isup":true,"band":"5GHz","noise":-90,"rx_streams":2,"tx_streams":2,
+ "supp_channels":[36,40,44,48],"opclass":128,"channel":36,"regdomain":"DE","txpower":100,"bandwidth":80,"vendor_id":"0x55aa",
+ "acs_mode":"enabled","max_iface_ap":4,"cac_methods":[],"ap_caps":{},"sta_caps":{},"stats":{},"diagnostics":{}}
